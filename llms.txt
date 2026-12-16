@@ -1,0 +1,52 @@
+# We Work Remotely Jobs Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the We Work Remotely Jobs Scraper Apify Actor, returning live We Work Remotely remote job rows and deterministic hiring summaries.
+
+## What it is
+
+We Work Remotely Jobs Scraper A2A is a self-hostable A2A v1.0 agent for searching We Work Remotely (WWR) remote jobs by keyword and category or category URL. It wraps the public Apify Actor at https://apify.com/benthepythondev/weworkremotely-jobs-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `weworkremotely.search_jobs`: search WWR category feeds with `keywords` (up to 50 words matched against title, company and description), `categories` (`all` or a shortcut such as `programming`, `design`, `sales`, `customer-support`), `categoryUrls` (up to 50 WWR category URLs), `maxResults` from 1 to 500 per category feed, `includeDetails` (default true) and `includeCompany` (default false). Returns job rows with title, company, region, category, job_type, salary, apply_before, countries, skills, description, url, published_at and optional company logo, website, location and about text.
+- `weworkremotely.hiring_summary`: run a search and compute job_count, company_count, worldwide_count, geo_locked_count, salary_posted_count, coverage counts, and counts by category, region, job_type, top_companies, top_skills and top_countries from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-weworkremotely-jobs-scraper-a2a.git
+cd apify-weworkremotely-jobs-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default categories: `programming` when no `categories` or `categoryUrls` are given. Use `categories: ["all"]` to search the whole board.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful search runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/weworkremotely-jobs-scraper
+- Source: https://github.com/benthepythondev00/apify-weworkremotely-jobs-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"categories":["all"],"keywords":["python"],"maxResults":25,"includeCompany":true}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by We Work Remotely. Handle job and company data under applicable data-protection law and We Work Remotely's terms.

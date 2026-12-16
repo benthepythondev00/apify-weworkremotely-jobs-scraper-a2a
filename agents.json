@@ -1,0 +1,255 @@
+[
+  {
+    "name": "We Work Remotely Jobs Scraper",
+    "description": "Scrape We Work Remotely jobs by keyword across every category: title, company, region, job type, salary, apply-before date, allowed countries, skills, description and URL. Optional company profiles (logo, website, about).",
+    "url": "https://apify-weworkremotely-jobs-scraper-a2a.example.com/a2a",
+    "version": "1.0.9",
+    "capabilities": [
+      {
+        "name": "search_jobs",
+        "description": "Search We Work Remotely by keyword and category and return normalized remote job rows.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 50,
+              "description": "Keep only jobs whose title, company or description contains at least one of these words (case-insensitive). Empty keeps every job in the chosen categories."
+            },
+            "categoryUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "maxItems": 50,
+              "description": "We Work Remotely category feed URLs to scrape exactly. Each feed holds about 10 to 140 current jobs."
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "programming",
+                  "back-end",
+                  "front-end",
+                  "full-stack",
+                  "devops",
+                  "design",
+                  "customer-support",
+                  "sales",
+                  "marketing",
+                  "management-and-finance",
+                  "product",
+                  "all-other"
+                ]
+              },
+              "maxItems": 50,
+              "description": "Category shortcuts. all reads every WWR category (about 500 jobs, duplicates removed). Defaults to programming when no categoryUrls are given."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 10,
+              "description": "Maximum jobs to return per category feed, after the keyword filter."
+            },
+            "includeDetails": {
+              "type": "boolean",
+              "default": true,
+              "description": "Read each job's page for job type, salary (when the employer shows it), apply-before date, allowed countries and skills."
+            },
+            "includeCompany": {
+              "type": "boolean",
+              "default": false,
+              "description": "Read each hiring company's WWR profile once for company logo, website, location and About text."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One We Work Remotely job with fields title, company, company_url, headquarters, location, is_remote, published_at, url, description, source_url, region, category, job_type, salary, apply_before, countries, skills, company_profile_url, company_logo, company_website, company_about and company_location."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "hiring_summary",
+        "description": "Aggregate the returned We Work Remotely rows into company, category, region, job type, salary, skill and country statistics.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 50,
+              "description": "Keep only jobs whose title, company or description contains at least one of these words (case-insensitive). Empty keeps every job in the chosen categories."
+            },
+            "categoryUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "maxItems": 50,
+              "description": "We Work Remotely category feed URLs to scrape exactly. Each feed holds about 10 to 140 current jobs."
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "programming",
+                  "back-end",
+                  "front-end",
+                  "full-stack",
+                  "devops",
+                  "design",
+                  "customer-support",
+                  "sales",
+                  "marketing",
+                  "management-and-finance",
+                  "product",
+                  "all-other"
+                ]
+              },
+              "maxItems": 50,
+              "description": "Category shortcuts. all reads every WWR category (about 500 jobs, duplicates removed). Defaults to programming when no categoryUrls are given."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 10,
+              "description": "Maximum jobs to return per category feed, after the keyword filter."
+            },
+            "includeDetails": {
+              "type": "boolean",
+              "default": true,
+              "description": "Read each job's page for job type, salary (when the employer shows it), apply-before date, allowed countries and skills."
+            },
+            "includeCompany": {
+              "type": "boolean",
+              "default": false,
+              "description": "Read each hiring company's WWR profile once for company logo, website, location and About text."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "job_count": {
+                  "type": "integer"
+                },
+                "company_count": {
+                  "type": "integer"
+                },
+                "worldwide_count": {
+                  "type": "integer"
+                },
+                "geo_locked_count": {
+                  "type": "integer"
+                },
+                "salary_posted_count": {
+                  "type": "integer"
+                },
+                "with_description_count": {
+                  "type": "integer"
+                },
+                "with_apply_before_count": {
+                  "type": "integer"
+                },
+                "with_company_website_count": {
+                  "type": "integer"
+                },
+                "with_company_about_count": {
+                  "type": "integer"
+                },
+                "by_category": {
+                  "type": "object"
+                },
+                "by_region": {
+                  "type": "object"
+                },
+                "by_job_type": {
+                  "type": "object"
+                },
+                "top_companies": {
+                  "type": "object"
+                },
+                "top_skills": {
+                  "type": "object"
+                },
+                "top_countries": {
+                  "type": "object"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-DPMX3FvTLcVb4i9fD-SiWu2Nuhs8-weworkremotely-jobs-scraper.png",
+    "agent_card_url": "https://apify-weworkremotely-jobs-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/weworkremotely-jobs-scraper"
+  }
+]

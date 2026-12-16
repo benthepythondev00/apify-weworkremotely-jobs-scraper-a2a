@@ -1,0 +1,87 @@
+{
+  "name": "We Work Remotely Jobs Scraper",
+  "description": "Scrape We Work Remotely jobs by keyword across every category: title, company, region, job type, salary, apply-before date, allowed countries, skills, description and URL. Optional company profiles (logo, website, about).",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-weworkremotely-jobs-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.9",
+  "documentationUrl": "https://apify.com/benthepythondev/weworkremotely-jobs-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "weworkremotely.search_jobs",
+      "name": "Search We Work Remotely remote jobs by keyword and category",
+      "description": "Search We Work Remotely (WWR) category feeds by keyword across one or all categories and return one normalized job row per posting. Maps directly to the Apify Actor input schema: keywords (up to 50 words matched against title, company and description), categories (all or a shortcut such as programming, design, sales, customer-support), categoryUrls (up to 50 WWR category URLs), maxResults from 1 to 500 per category feed, includeDetails (default true: job type, salary, apply-before date, allowed countries and skills) and includeCompany (default false: company logo, website, location and About text).",
+      "tags": [
+        "we-work-remotely",
+        "wwr",
+        "remote-jobs",
+        "job-board",
+        "apify",
+        "job-search",
+        "hiring"
+      ],
+      "examples": [
+        "Find remote Python jobs across all We Work Remotely categories",
+        "Scrape design jobs from We Work Remotely with company profiles",
+        "{\"categories\": [\"all\"], \"keywords\": [\"python\"], \"maxResults\": 100, \"includeCompany\": true}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "weworkremotely.hiring_summary",
+      "name": "Summarize We Work Remotely remote hiring by category, region, job type and skills",
+      "description": "Run the same We Work Remotely search and return deterministic aggregates computed only from the returned rows: job count, distinct company count, worldwide and geo-locked job counts, salary-posted count, description and company profile coverage, counts by category, region and job type, top companies, top skills and top allowed countries. No figure is estimated or invented.",
+      "tags": [
+        "we-work-remotely",
+        "remote-jobs",
+        "hiring-trends",
+        "statistics",
+        "market-analysis",
+        "skills",
+        "salaries"
+      ],
+      "examples": [
+        "Summarize remote hiring by category and region for We Work Remotely Python jobs",
+        "Which companies and skills appear most in these We Work Remotely jobs?",
+        "{\"skill\": \"weworkremotely.hiring_summary\", \"categories\": [\"all\"], \"keywords\": [\"python\"], \"maxResults\": 100}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-DPMX3FvTLcVb4i9fD-SiWu2Nuhs8-weworkremotely-jobs-scraper.png"
+}
